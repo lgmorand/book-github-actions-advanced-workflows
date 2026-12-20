@@ -9,7 +9,7 @@ jobs:
     env:
       SPECTRAL_DSN: ${{ secrets.SPECTRAL_DSN }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: scan secrets with Spectral
         uses: spectralops/spectral-github-action@v5
@@ -22,7 +22,7 @@ jobs:
     env:
       SPECTRAL_DSN: ${{ secrets.SPECTRAL_DSN }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: scan IaC with Spectral
         uses: spectralops/spectral-github-action@v5
@@ -34,7 +34,7 @@ jobs:
     env:
       SPECTRAL_DSN: ${{ secrets.SPECTRAL_DSN }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: bearer/bearer-action@v2
         with:
           path: "./devsecops/src/frontend"
@@ -45,10 +45,10 @@ jobs:
     env:
       SPECTRAL_DSN: ${{ secrets.SPECTRAL_DSN }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
 
       - name: Restore dependencies
         run: dotnet restore ./devsecops/src/frontend/CafeReadConf.sln
@@ -71,14 +71,14 @@ jobs:
           args: --sarif-file-output=snyk.sarif --file=./devsecops/src/frontend/CafeReadConf.sln --severity-threshold=medium
 
       - name: Upload result to GitHub Code Scanning
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: snyk.sarif
 
   Docker:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: hadolint
         run: |
@@ -99,10 +99,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "8.0.x"
 
@@ -132,7 +132,7 @@ jobs:
 
     steps:
       - name: Download artifact from build job
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: .net-app
 
@@ -149,7 +149,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: ZAP Scan
         uses: zaproxy/action-full-scan@v0.12.0
         with:
@@ -164,7 +164,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Login to Azure
         uses: azure/login@v2
         continue-on-error: false
@@ -187,7 +187,7 @@ jobs:
 
     steps:
       - name: Download artifact from build job
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: .net-app
 

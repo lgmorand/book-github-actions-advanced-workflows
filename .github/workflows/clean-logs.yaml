@@ -10,7 +10,7 @@ jobs:
  Cleaning:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: igorjs/gh-actions-clean-workflow@v5
         with:
           runs_older_than: 1 
