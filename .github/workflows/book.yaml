@@ -15,8 +15,8 @@ jobs:
     
     - name: install pandoc
       run: |
-          wget https://github.com/jgm/pandoc/releases/download/3.3/pandoc-3.3-1-amd64.deb
-          sudo dpkg -i  pandoc-3.3-1-amd64.deb
+          wget https://github.com/jgm/pandoc/releases/download/3.8.2.1/pandoc-3.8.2.1-1-amd64.deb
+          sudo dpkg -i pandoc-3.8.2.1-1-amd64.deb
 
     - name: install pdflatex
       run: |
@@ -57,7 +57,7 @@ jobs:
       working-directory: ./book/en
     
     - name: Build EPUB version EN
-      run: pandoc -s ../dist/result-en-toc.txt --epub-cover-image=./assets/cover.png --epub-metadata=./assets/metadata.xml -o '../dist/Implementing DevSecOps with GitHub Actionss.epub'
+      run: pandoc -s ../dist/result-en-toc.txt --epub-cover-image=./assets/cover.png --epub-metadata=./assets/metadata.xml -o '../dist/Implementing DevSecOps with GitHub Actions.epub'
       working-directory: ./book/en
 
     - name: Build Word version EN

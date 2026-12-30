@@ -6,12 +6,15 @@ on:
   schedule:
     - cron:  '0 0 * * 1' # every Monday
 
+permissions:
+  actions: write
+
 jobs:
  Cleaning:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: igorjs/gh-actions-clean-workflow@v5
+      - uses: igorjs/gh-actions-clean-workflow@v8
         with:
           runs_older_than: 1 
           token: ${{ github.token }}
