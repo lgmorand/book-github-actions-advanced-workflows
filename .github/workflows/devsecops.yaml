@@ -6,33 +6,29 @@ on:
 jobs:
   secrets:
     runs-on: ubuntu-latest
-    env:
-      SPECTRAL_DSN: ${{ secrets.SPECTRAL_DSN }}
     steps:
       - uses: actions/checkout@v7
-
-      - name: scan secrets with Spectral
-        uses: spectralops/spectral-github-action@v5
         with:
-          spectral-dsn: ${{ env.SPECTRAL_DSN }}
-          spectral-args: scan --ok --engines secrets --include-tags base,audit
+          fetch-depth: 0 # gitleaks analyzes the whole history
+
+      - name: scan secrets with gitleaks
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }} # only required for organization repositories (free key)
 
   IaC:
     runs-on: ubuntu-latest
-    env:
-      SPECTRAL_DSN: ${{ secrets.SPECTRAL_DSN }}
     steps:
       - uses: actions/checkout@v7
 
-      - name: scan IaC with Spectral
-        uses: spectralops/spectral-github-action@v5
+      - name: scan IaC with Checkov
+        uses: bridgecrewio/checkov-action@v12
         with:
-          spectral-dsn: ${{ env.SPECTRAL_DSN }}
-          spectral-args: scan --ok --engines iac --include-tags base,azure
+          directory: .
+          soft_fail: true # report without blocking; remove to turn it into a gate
   SAST:
     runs-on: ubuntu-latest
-    env:
-      SPECTRAL_DSN: ${{ secrets.SPECTRAL_DSN }}
     steps:
       - uses: actions/checkout@v7
       - uses: bearer/bearer-action@v2
@@ -42,8 +38,6 @@ jobs:
 
   SCA:
     runs-on: ubuntu-latest
-    env:
-      SPECTRAL_DSN: ${{ secrets.SPECTRAL_DSN }}
     steps:
       - uses: actions/checkout@v7
 
@@ -56,12 +50,6 @@ jobs:
       - name: dotnet publish
         run: dotnet publish -c Release -o ./myapp --property WarningLevel=0
         working-directory: ./devsecops/src/frontend
-
-      - name: scan SCA with Spectral
-        uses: spectralops/spectral-github-action@v5
-        with:
-          spectral-dsn: ${{ env.SPECTRAL_DSN }}
-          spectral-args: scan --ok --engines oss --include-tags base,audit
 
       - name: Run Snyk to check for vulnerabilities
         uses: snyk/actions/dotnet@0.4.0

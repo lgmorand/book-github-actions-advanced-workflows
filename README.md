@@ -44,7 +44,7 @@ This repository contains all the source code and advanced workflow examples link
 ## 🚀 Getting started
 
 1. **Fork** this repository
-2. Configure the required **secrets** for the workflows you want to use (e.g., `AZURE_CREDENTIALS`, `SNYK_TOKEN`, `SPECTRAL_DSN`)
+2. Configure the required **secrets** for the workflows you want to use (e.g., `AZURE_CREDENTIALS`, `SNYK_TOKEN`)
 3. Trigger workflows manually via the **Actions** tab (`workflow_dispatch`)
 
 ## 🛠️ Prerequisites
@@ -53,6 +53,6 @@ Some workflows require external services or credentials:
 
 - **Azure** — `AZURE_CREDENTIALS`, `AZUREAPPSERVICE_PUBLISHPROFILE_DEV`, `AZUREAPPSERVICE_PUBLISHPROFILE_PRD`
 - **Snyk** — `SNYK_TOKEN`
-- **Spectral** — `SPECTRAL_DSN`
+- **gitleaks** — `GITLEAKS_LICENSE`, only for organization repositories (free key from [gitleaks.io](https://gitleaks.io))
 - **Docker Hub** — `DOCKER_HUB_PAT`
 - **Cosign** — `COSIGN_PASSWORD`, `COSIGN_PRIVATE_KEY`
